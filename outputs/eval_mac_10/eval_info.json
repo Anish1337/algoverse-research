@@ -1,0 +1,190 @@
+{
+  "per_task": [
+    {
+      "task_group": "libero_spatial",
+      "task_id": 0,
+      "metrics": {
+        "sum_rewards": [
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          1.0,
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "max_rewards": [
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          1.0,
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "successes": [
+          false,
+          true,
+          false,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        "video_paths": [
+          "outputs/eval_mac_10/videos/libero_spatial_0/eval_episode_0.mp4",
+          "outputs/eval_mac_10/videos/libero_spatial_0/eval_episode_1.mp4",
+          "outputs/eval_mac_10/videos/libero_spatial_0/eval_episode_2.mp4",
+          "outputs/eval_mac_10/videos/libero_spatial_0/eval_episode_3.mp4",
+          "outputs/eval_mac_10/videos/libero_spatial_0/eval_episode_4.mp4",
+          "outputs/eval_mac_10/videos/libero_spatial_0/eval_episode_5.mp4",
+          "outputs/eval_mac_10/videos/libero_spatial_0/eval_episode_6.mp4",
+          "outputs/eval_mac_10/videos/libero_spatial_0/eval_episode_7.mp4",
+          "outputs/eval_mac_10/videos/libero_spatial_0/eval_episode_8.mp4",
+          "outputs/eval_mac_10/videos/libero_spatial_0/eval_episode_9.mp4"
+        ],
+        "predicted_video_paths": [],
+        "per_episode": [
+          {
+            "episode_ix": 0,
+            "sum_reward": 0.0,
+            "max_reward": 0.0,
+            "success": false,
+            "seed": 1000
+          },
+          {
+            "episode_ix": 1,
+            "sum_reward": 1.0,
+            "max_reward": 1.0,
+            "success": true,
+            "seed": 1001
+          },
+          {
+            "episode_ix": 2,
+            "sum_reward": 0.0,
+            "max_reward": 0.0,
+            "success": false,
+            "seed": 1002
+          },
+          {
+            "episode_ix": 3,
+            "sum_reward": 1.0,
+            "max_reward": 1.0,
+            "success": true,
+            "seed": 1003
+          },
+          {
+            "episode_ix": 4,
+            "sum_reward": 1.0,
+            "max_reward": 1.0,
+            "success": true,
+            "seed": 1004
+          },
+          {
+            "episode_ix": 5,
+            "sum_reward": 0.0,
+            "max_reward": 0.0,
+            "success": false,
+            "seed": 1005
+          },
+          {
+            "episode_ix": 6,
+            "sum_reward": 1.0,
+            "max_reward": 1.0,
+            "success": true,
+            "seed": 1006
+          },
+          {
+            "episode_ix": 7,
+            "sum_reward": 1.0,
+            "max_reward": 1.0,
+            "success": true,
+            "seed": 1007
+          },
+          {
+            "episode_ix": 8,
+            "sum_reward": 1.0,
+            "max_reward": 1.0,
+            "success": true,
+            "seed": 1008
+          },
+          {
+            "episode_ix": 9,
+            "sum_reward": 1.0,
+            "max_reward": 1.0,
+            "success": true,
+            "seed": 1009
+          }
+        ]
+      },
+      "n_episodes": 10,
+      "n_success": 7,
+      "pc_success": 70.0,
+      "pc_success_ci95": [
+        39.67781474611454,
+        89.2208732593699
+      ]
+    }
+  ],
+  "per_group": {
+    "libero_spatial": {
+      "avg_sum_reward": 0.7,
+      "avg_max_reward": 0.7,
+      "pc_success": 70.0,
+      "n_episodes": 10,
+      "n_success": 7,
+      "pc_success_ci95": [
+        39.67781474611454,
+        89.2208732593699
+      ],
+      "video_paths": [
+        "outputs/eval_mac_10/videos/libero_spatial_0/eval_episode_0.mp4",
+        "outputs/eval_mac_10/videos/libero_spatial_0/eval_episode_1.mp4",
+        "outputs/eval_mac_10/videos/libero_spatial_0/eval_episode_2.mp4",
+        "outputs/eval_mac_10/videos/libero_spatial_0/eval_episode_3.mp4",
+        "outputs/eval_mac_10/videos/libero_spatial_0/eval_episode_4.mp4",
+        "outputs/eval_mac_10/videos/libero_spatial_0/eval_episode_5.mp4",
+        "outputs/eval_mac_10/videos/libero_spatial_0/eval_episode_6.mp4",
+        "outputs/eval_mac_10/videos/libero_spatial_0/eval_episode_7.mp4",
+        "outputs/eval_mac_10/videos/libero_spatial_0/eval_episode_8.mp4",
+        "outputs/eval_mac_10/videos/libero_spatial_0/eval_episode_9.mp4"
+      ],
+      "predicted_video_paths": []
+    }
+  },
+  "overall": {
+    "avg_sum_reward": 0.7,
+    "avg_max_reward": 0.7,
+    "pc_success": 70.0,
+    "n_episodes": 10,
+    "n_success": 7,
+    "pc_success_ci95": [
+      39.67781474611454,
+      89.2208732593699
+    ],
+    "eval_s": 342.18036103248596,
+    "eval_ep_s": 34.21803610324859,
+    "video_paths": [
+      "outputs/eval_mac_10/videos/libero_spatial_0/eval_episode_0.mp4",
+      "outputs/eval_mac_10/videos/libero_spatial_0/eval_episode_1.mp4",
+      "outputs/eval_mac_10/videos/libero_spatial_0/eval_episode_2.mp4",
+      "outputs/eval_mac_10/videos/libero_spatial_0/eval_episode_3.mp4",
+      "outputs/eval_mac_10/videos/libero_spatial_0/eval_episode_4.mp4",
+      "outputs/eval_mac_10/videos/libero_spatial_0/eval_episode_5.mp4",
+      "outputs/eval_mac_10/videos/libero_spatial_0/eval_episode_6.mp4",
+      "outputs/eval_mac_10/videos/libero_spatial_0/eval_episode_7.mp4",
+      "outputs/eval_mac_10/videos/libero_spatial_0/eval_episode_8.mp4",
+      "outputs/eval_mac_10/videos/libero_spatial_0/eval_episode_9.mp4"
+    ],
+    "predicted_video_paths": []
+  }
+}
