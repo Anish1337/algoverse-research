@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DROID · Episode replay</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10171d;color:#eef4f7;font:16px system-ui}
+main{width:min(1320px,94%);margin:4vh auto}header,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{color:#6de2ca;font:600 14px monospace;letter-spacing:1px}h1{font-size:clamp(20px,2.2vw,31px);font-weight:550;margin:16px 0 28px}
+section{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}img{width:100%;aspect-ratio:16/9;display:block;border-radius:8px}
+figure{margin:0}figcaption,p{color:#aac0ce;font-size:14px;margin:9px 0}
+nav{margin:20px 0;padding:16px;background:#1b2832;border-radius:10px}
+button,select{font:inherit;color:inherit;background:#304452;border:0;padding:9px 14px;border-radius:6px;cursor:pointer}
+#play{background:#6de2ca;color:#102022;width:82px}input{accent-color:#6de2ca;flex:1;min-width:130px}
+output,td{font:15px monospace}article{overflow:auto}table{border-collapse:collapse;width:100%;text-align:right}
+th,td{padding:12px 8px;border-bottom:1px solid #304452}th{font-size:14px;color:#adc2ce;font-weight:500}th:first-child{text-align:left}tbody tr:first-child{color:#6de2ca}
+@media(max-width:720px){section{grid-template-columns:1fr 1fr}figure:first-child{grid-column:span 2}}
+</style>
+<main>
+<header>DROID &nbsp; / &nbsp; RECORDED DEMONSTRATION &nbsp; / &nbsp; <span id="episode"></span></header>
+<h1></h1>
+<section>
+<figure><img alt="External camera 1"><figcaption>External 1</figcaption></figure>
+<figure><img alt="External camera 2"><figcaption>External 2</figcaption></figure>
+<figure><img alt="Wrist camera"><figcaption>Wrist</figcaption></figure>
+</section>
+<nav><button id="play">Play</button><button id="prev" aria-label="Previous frame">−1</button><button id="next" aria-label="Next frame">+1</button>
+<input type="range" min="0" value="0" aria-label="Frame"><output></output>
+<select aria-label="Playback speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option></select></nav>
+<article><table><thead><tr><th>Robot data</th><th>X</th><th>Y</th><th>Z</th><th>Rotation 1</th><th>Rotation 2</th><th>Rotation 3</th><th>Gripper</th></tr></thead>
+<tbody><tr><th>Command</th></tr><tr><th>Measured</th></tr></tbody></table></article>
+<p>Space to play or pause · Arrow keys to step through frames · 15 frames per second</p>
+</main>
+<script>
+const d=__DATA__;
+const q=s=>document.querySelector(s), slider=q('input'), play=q('#play'), last=d.grip.length-1;
+q('#episode').textContent='EPISODE '+d.number;
+q('h1').textContent=d.task||'No instruction recorded';
+slider.max=last;
+const cells=Array.from(document.querySelectorAll('tbody tr'),row=>Array.from({length:7},()=>row.insertCell()));
+let i=0,timer;
+function show(frame){
+ i=Math.max(0,Math.min(last,frame)); slider.value=i;
+ document.querySelectorAll('img').forEach((img,k)=>img.src='data:image/jpeg;base64,'+d.frames[k][i]);
+ q('output').textContent='Frame '+(i+1)+' / '+(last+1)+' · '+(i/15).toFixed(2)+' s';
+ const rows=[d.command.slice(i*7,i*7+7),[...d.pose.slice(i*6,i*6+6),d.grip[i]]];
+ rows.forEach((row,r)=>row.forEach((v,c)=>cells[r][c].textContent=v.toFixed(4)));
+ if(i===last) stopReplay();
+}
+function stopReplay(){clearInterval(timer);timer=null;play.textContent='Play'}
+function start(){if(i===last)show(0);play.textContent='Pause';timer=setInterval(()=>show(i+1),1000/(15*q('select').value))}
+play.onclick=()=>timer?stopReplay():start();
+q('select').onchange=()=>{if(timer){stopReplay();start()}};
+slider.oninput=()=>show(+slider.value);
+function step(n){stopReplay();show(i+n)}
+q('#prev').onclick=()=>step(-1);q('#next').onclick=()=>step(1);
+document.onkeydown=e=>{
+ if(e.target.tagName==='SELECT')return;
+ if(e.code==='Space'){e.preventDefault();play.click()}
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}
+};
+show(0);
+</script></html>
